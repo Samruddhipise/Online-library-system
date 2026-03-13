@@ -1,0 +1,144 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f2f5f9;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Search */
+.controls {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.controls input {
+    width: 60%;
+    padding: 10px;
+    font-size: 16px;
+}
+
+/* Form */
+.form-container {
+    background: #ffffff;
+    padding: 20px;
+    width: 60%;
+    margin: 0 auto 20px;
+    border-radius: 6px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.form-container h2 {
+    margin-bottom: 15px;
+    color: #444;
+}
+
+.form-container input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.form-container button {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    border: none;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.form-container button:hover {
+    background-color: #0056b3;
+}
+
+/* Table */
+.table-container {
+    width: 95%;
+    margin: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #007bff;
+    color: white;
+}
+
+td img {
+    width: 60px;
+    height: 80px;
+    object-fit: cover;
+}
+
+/* Status */
+.status {
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.available {
+    background-color: #28a745;
+    color: rgb(255, 255, 255);
+}
+.borrowed {
+    background-color: #dc3545;
+    color: rgb(255, 255, 255);
+}
+
+/* Buttons */
+td button {
+    padding: 6px 10px;
+    margin: 2px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    color: white;
+}
+
+td button:first-child {
+    background-color: #17a2b8;
+}
+td button:last-child {
+    background-color: #dc3545;
+}
+
+td button:hover {
+    opacity: 0.85;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .controls input,
+    .form-container {
+        width: 90%;
+    }
+    table {
+        font-size: 14px;
+    }
+}

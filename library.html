@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart School Library</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+body{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("https://images.unsplash.com/photo-1507842217343-583bb7270b66");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding:20px;
+    color:#fff;
+}
+h1{
+    text-align:center;
+    font-size:44px;
+    margin-bottom:20px;
+    letter-spacing:2px;
+}
+.controls{
+    text-align:center;
+    margin-bottom:25px;
+}
+.controls input{
+    width:340px;
+    padding:12px;
+    border-radius:30px;
+    border:none;
+    outline:none;
+    font-size:16px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.4);
+}
+.form-container{
+    max-width:420px;
+    margin:0 auto 30px;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    padding:25px;
+    border-radius:20px;
+    color:#333;
+    box-shadow:0 15px 35px rgba(0,0,0,0.5);
+}
+.form-container h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+.form-container input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+.form-container button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    color:#fff;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    cursor:pointer;
+}
+.table-container{
+    background: linear-gradient(135deg, #ffffff, #e3f2fd);
+    padding:20px;
+    border-radius:20px;
+    color:#333;
+    box-shadow:0 15px 35px rgba(0,0,0,0.5);
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+th{
+    background: linear-gradient(135deg, #2193b0, #6dd5ed);
+    color:#fff;
+    padding:12px;
+}
+td{
+    padding:10px;
+    text-align:center;
+}
+tr:nth-child(even){
+    background:#f1f8ff;
+}
+tr:hover{
+    background:#fff3cd;
+}
+img{
+    width:55px;
+    height:75px;
+    border-radius:8px;
+    object-fit:cover;
+}
+.status{
+    padding:6px 14px;
+    border-radius:20px;
+    font-weight:bold;
+    color:#fff;
+}
+.available{
+    background-color:#28a745;
+}
+.borrowed{
+    background-color:#dc3545;
+}
+</style>
+</head>
+<body>
+
+<h1>📚 DyanSetu</h1>
+<div class="controls">
+<input 
+type="text" 
+id="search" 
+placeholder="🔍 Search by book name or author"
+onkeyup="searchBook()">
+</div>
+<div class="form-container">
+<h2>➕ Add New Book</h2>
+<input type="text" id="bookName" placeholder="📘 Book Name">
+<input type="text" id="author" placeholder="✍ Author">
+<input type="text" id="category" placeholder="📂 Category">
+<input type="text" id="image" placeholder="🖼 Image URL">
+<button onclick="addBook()">Add Book</button>
+</div>
+
+<div class="table-container">
+<table id="bookTable">
+<thead>
+<tr>
+<th>Cover</th>
+<th>Book</th>
+<th>Author</th>
+<th>Category</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+</div>
+<script>
+let books = [
+{
+name: "English Grammar",
+author: "Wren & Martin",
+category: "English",
+image: "https://covers.openlibrary.org/b/id/8225261-L.jpg",
+status: "Available"
+},
+{
+name: "Mathematics",
+author: "R. S. Aggarwal",
+category: "Maths",
+image: "https://covers.openlibrary.org/b/id/6979861-L.jpg",
+status: "Available"
+},
+{
+name: "Science",
+author: "NCERT",
+category: "Science",
+image: "https://covers.openlibrary.org/b/id/10523325-L.jpg",
+status: "Available"
+},
+{
+name: "Social Science",
+author: "NCERT",
+category: "Social Studies",
+image: "https://covers.openlibrary.org/b/id/10523340-L.jpg",
+status: "Borrowed"
+},
+{
+name: "Environmental Studies",
+author: "NCERT",
+category: "EVS",
+image: "https://covers.openlibrary.org/b/id/10523355-L.jpg",
+status: "Available"
+},
+{
+name: "Computer Basics",
+author: "Anita Goel",
+category: "Computer",
+image: "https://covers.openlibrary.org/b/id/8231990-L.jpg",
+status: "Available"
+},
+{
+name: "General Knowledge",
+author: "Lucent",
+category: "GK",
+image: "https://covers.openlibrary.org/b/id/6979892-L.jpg",
+status: "Borrowed"
+},
+{
+name: "Hindi Vyakaran",
+author: "Vasant Prakashan",
+category: "Hindi",
+image: "https://covers.openlibrary.org/b/id/10523360-L.jpg",
+status: "Available"
+}
+];
+const tableBody = document.querySelector("#bookTable tbody");
+function displayBooks(list = books) {
+tableBody.innerHTML = "";
+if (list.length === 0) {
+tableBody.innerHTML =
+`<tr>
+<td colspan="6">No books found</td>
+</tr>`;
+return;
+}
+list.forEach((book,index) => {
+const statusClass = book.status === "Available" ? "available" : "borrowed";
+const actionText = book.status === "Available" ? "Borrow" : "Return";
+
+tableBody.innerHTML +=
+`<tr>
+<td><img src="${book.image}"></td>
+<td>${book.name}</td>
+<td>${book.author}</td>
+<td>${book.category}</td>
+<td><span class="status ${statusClass}">${book.status}</span></td>
+<td>
+<button onclick="toggleStatus(${index})">${actionText}</button>
+<button onclick="deleteBook(${index})">Delete</button>
+</td>
+</tr>`;
+});
+}
+
+function addBook(){
+
+const name = document.getElementById("bookName").value.trim();
+const author = document.getElementById("author").value.trim();
+const category = document.getElementById("category").value.trim();
+const image = document.getElementById("image").value.trim();
+
+if(!name || !author || !category || !image){
+alert("Please fill all fields");
+return;
+}
+
+books.push({
+name,
+author,
+category,
+image,
+status:"Available"
+});
+
+displayBooks();
+clearInputs();
+}
+
+function toggleStatus(index){
+
+books[index].status =
+books[index].status === "Available"
+? "Borrowed"
+: "Available";
+
+displayBooks();
+}
+
+function deleteBook(index){
+
+if(confirm("Are you sure you want to delete this book?")){
+books.splice(index,1);
+displayBooks();
+}
+}
+
+function searchBook(){
+
+const key =
+document.getElementById("search").value.toLowerCase();
+
+const filtered =
+books.filter(book =>
+book.name.toLowerCase().includes(key) ||
+book.author.toLowerCase().includes(key)
+);
+
+displayBooks(filtered);
+}
+
+function clearInputs(){
+
+document.getElementById("bookName").value="";
+document.getElementById("author").value="";
+document.getElementById("category").value="";
+document.getElementById("image").value="";
+}
+
+displayBooks();
+
+</script>
+</body>
+</html>
